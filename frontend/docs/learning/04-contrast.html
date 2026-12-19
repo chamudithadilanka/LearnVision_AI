@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="si">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnVision AI | Color contrast</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f8fafc; color: #172554; font: 1rem/1.65 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 3vh auto; padding: 1.25rem; }
+  h1 { margin: 0; font-size: 1.5rem; }
+  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.2rem; margin: 1rem 0; }
+  .sample { display: block; text-align: center; font: bold clamp(1.6rem, 4vw, 2.1rem)/1.2 Arial, sans-serif; border-radius: 2rem; padding: 2rem 0; }
+  /* Values from this project's Tailwind theme, kept local for offline use. */
+  .sample { color: oklch(62.7% 0.194 149.214); background: oklch(68.1% 0.162 75.834); }
+  #ink:checked ~ .samples .preview { color: oklch(35.9% 0.144 278.697); }
+  #paper:checked ~ .samples .preview { background: oklch(93% 0.034 272.788); }
+  code { display: block; margin: .75rem 0; text-align: center; font-size: .93rem; }
+  input { width: 1.1rem; height: 1.1rem; accent-color: #4338ca; vertical-align: middle; }
+  label { display: inline-block; cursor: pointer; margin-right: 1rem; padding-block: .45rem; }
+  #ink:checked ~ .samples .old-ink, #ink:not(:checked) ~ .samples .new-ink,
+  #paper:checked ~ .samples .old-paper, #paper:not(:checked) ~ .samples .new-paper { display: none; }
+</style>
+<main>
+  <h1>04.02 &nbsp; Color contrast</h1>
+  <p>එක වරකට එක කොටුවක ලකුණ මාරු කරන්න. නම කියවන්න පහසුම පාට දෙක මොනවාද?</p>
+  <input type="checkbox" id="ink" checked>
+  <label for="ink">තද Indigo අකුරු</label>
+  <input type="checkbox" id="paper" checked>
+  <label for="paper">ලා Indigo පසුබිම</label>
+  <div class="samples">
+    <div>
+      <strong class="sample">LearnVision AI</strong>
+      <code>text-green-600 bg-yellow-600</code>
+    </div>
+    <div>
+      <strong class="sample preview">LearnVision AI</strong>
+      <code aria-live="polite"><span class="old-ink">text-green-600</span><span class="new-ink">text-indigo-900</span> <span class="old-paper">bg-yellow-600</span><span class="new-paper">bg-indigo-100</span></code>
+    </div>
+  </div>
+</main>
+</html>
