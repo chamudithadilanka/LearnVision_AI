@@ -1,6 +1,27 @@
 # LearnVision AI progress
 
-**2026-12-19 · Phase 01 · [Lesson 06](learning/06-navigation-lists.md)** — පියවර 4 හි Navbar දිශාව නිවැරදියි. 320px දී Sign In පේළි දෙකට කැඩෙනවා.
+**2026-12-20 · Phase 01 · [Lesson 08](learning/08-active-navigation.md)** — පියවර 1 සම්පූර්ණයි. Active link එකේ පාට මාරු වීම browser එකෙන් පරීක්ෂා කළා. මතක් කිරීමේ ප්‍රශ්න තුනටම නිවැරදි පිළිතුරු ලැබුණා (B, B, C).
+
+## Lesson 08 — Active Navigation
+
+- `docs/learning/08-active-navigation.md` එකතු කළා. Application files වෙනස් කළේ නැහැ. අලුත් packages අවශ්‍ය නැහැ.
+- Memory පිටපතේ TypeScript errors 0. Pathname අගය අනුකරණය කරලා React HTML පරීක්ෂා කළා. `/` සඳහා Home සහ `/about`, `/about?tab=1` සඳහා About විතරක් `text-green-400 underline` සහ `aria-current="page"` ලබාගත්තා.
+- Edge එකේ `aria-current` නිවැරදිව මාරු වුණත් single quotes නිසා `className` ඇතුළේ condition එක text ලෙස ලැබුණා. Memory පිටපතේ backticks යෙදූ විට නිවැරදි link එකට `text-green-800` ලැබුණා. Edge preview එකේ ඒ class එකෙන් පාට වෙනස් වුණා.
+- ඔයා backticks යොදලා `text-green-300` තෝරලා තියෙනවා. ESLint සහ TypeScript exit 0. Edge එකේ 900px දී Home → About → Back යන විට කොළ පාට සහ `aria-current="page"` අදාළ link එකට මාරු වුණා. 390px දී links දෙකම click කළ විට menu එක වැසුණා. නැවත විවෘත කළ විට නිවැරදි link එක කොළ පාටින් පෙනුණා.
+
+## Lesson 07 — React State
+
+[පියවර 1 සහ 2](learning/07-mobile-menu.md) සම්පූර්ණයි.
+
+- පියවර 2 හි පිළිතුරු B සහ B නිවැරදියි. ඔයා `menuItems.map()` ඇතුළේ `<Link>` එකට `onClick={() => setIsMenuOpen(false)}` එකතු කළා. ESLint සහ TypeScript exit 0.
+- Edge එකේ 390px දී Home → About, About → Home සහ Home → Home පරීක්ෂා කළා. හැම වතාවෙම නිවැරදි URL එක සහ මාතෘකාව පෙනුණා. Menu එක වැසී `aria-expanded="false"` වුණා. 900px දී links පෙනුණා, Menu button එක සැඟවුණා.
+
+- දැනට project එකේ Git root එක `video_teacher`. Next.js folder එක `frontend`. පෙර පාඩම්වල තිබුණු `forntend` වෙනුවට දැන් `frontend` භාවිත කරන්න.
+- `docs/learning/07-mobile-menu.md` එකතු කළා. මේ පියවරට application files වෙනස් කළේ නැහැ. Packages එකතු කළේ නැහැ.
+- පාඩමේ code කොටස් හතර `components/layout/Navbar.tsx` එකේ memory පිටපතකට යොදා පරීක්ෂා කළා. TypeScript errors 0. මුල් React HTML එකේ Menu button එක, `aria-expanded="false"`, `aria-controls` සහ links දෙක නිවැරදියි. Tailwind compiler එකෙන් 40rem breakpoint එක සහ display classes ලැබුණා.
+- පිළිතුරු B සහ B නිවැරදියි. ඔයාගේ code එකේ ESLint සහ TypeScript exit 0. Edge එකේ 390px දී පිටත div එක සැඟවුණු නිසා Menu button එකත් පෙනුණේ නැහැ. 900px දී click කළ විට state එක මාරු වුණත් links දිගටම පෙනුණා. 1280px දී button එක සැඟවුණා.
+- Parent එකේ `hidden` ගැන පිළිතුර B නිවැරදියි. ඔයා `id="navbar-links"` සහ state අනුව වෙනස් වෙන classes links වටේ div එකට යොදලා Menu button එකට `sm:hidden` දාලා තියෙනවා.
+- ඔයා save කළ `Navbar.tsx` එක ESLint සහ TypeScript පරීක්ෂා දෙකම සමත්. Edge එකේ 390px දී click දෙකෙන් Menu → Close → Menu මාරු වුණා. Enter එබුවාම නැවත විවෘත වුණා. 320px දී තිරස් overflow නැහැ. 900px දී Menu button එක සැඟවී links සහ Sign In පෙනුණා.
 
 ## Lesson 06 — React Lists
 
